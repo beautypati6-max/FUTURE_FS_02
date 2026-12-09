@@ -1,1 +1,117 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Client lead management dashboard"><title>LeadDesk CRM</title><link rel="stylesheet" href="style.css"></head><body><main><header><b>✦ LeadDesk</b><span>FUTURE INTERNS · TASK 2</span></header><section id="login"><h1>Welcome back.</h1><p>Sign in to manage your leads.</p><form id="loginForm"><input name="email" type="email" placeholder="Admin email" required><input name="password" type="password" placeholder="Password" required><button>Sign in</button><p id="loginError"></p></form></section><section id="dashboard" hidden><div class="heading"><div><small>YOUR WORKSPACE</small><h1>Lead pipeline</h1></div><button id="logout" class="light">Sign out</button></div><div class="stats"><article>Total <strong id="total">0</strong></article><article>New <strong id="new">0</strong></article><article>Contacted <strong id="contacted">0</strong></article><article>Converted <strong id="converted">0</strong></article></div><form id="addForm" class="add"><input name="name" placeholder="Lead name" required><input name="email" type="email" placeholder="Email" required><input name="source" placeholder="Source" required><button>Add lead +</button></form><div class="filters"><input id="q" placeholder="Search leads…"><select id="filter"><option value="">All statuses</option><option>New</option><option>Contacted</option><option>Converted</option></select></div><div id="leads"></div><p id="error"></p></section></main><script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mini CRM | Lead Management</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <aside class="sidebar">
+      <h1 class="logo">✦ LeadFlow</h1>
+
+      <nav>
+        <a href="#" class="active">▦ Dashboard</a>
+        <a href="#leads">♙ All Leads</a>
+        <a href="#activity">◷ Activity</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="dashboard-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Welcome back! Here's your lead overview.</p>
+        </div>
+
+        <button class="add-button" id="addLeadBtn">
+          + Add New Lead
+        </button>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <p>Total Leads</p>
+          <h2 id="totalLeads">0</h2>
+          <small>All leads in your CRM</small>
+        </div>
+
+        <div class="stat-card">
+          <p>New Leads</p>
+          <h2 id="newLeads">0</h2>
+          <small>Waiting for contact</small>
+        </div>
+
+        <div class="stat-card">
+          <p>Contacted</p>
+          <h2 id="contactedLeads">0</h2>
+          <small>Follow-up in progress</small>
+        </div>
+
+        <div class="stat-card">
+          <p>Converted</p>
+          <h2 id="convertedLeads">0</h2>
+          <small>Successful leads</small>
+        </div>
+      </section>
+
+      <section class="card" id="leads">
+        <div class="card-header">
+          <div>
+            <h2>Lead Management</h2>
+            <p>Manage and track your potential clients.</p>
+          </div>
+        </div>
+
+        <div class="search-box">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search leads by name or email..."
+          >
+        </div>
+
+        <div style="overflow-x:auto; margin-top:20px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Source</th>
+                <th>Status</th>
+                <th>Notes</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody id="leadsTable">
+              <tr>
+                <td colspan="6">
+                  No leads yet. Click "Add New Lead" to begin.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="activity">
+        <h2>Quick Tips</h2>
+        <p style="margin-top:12px;">
+          Add leads, update their status, and keep notes to stay
+          organized throughout your client follow-ups.
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
