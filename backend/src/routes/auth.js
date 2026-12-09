@@ -1,0 +1,2 @@
+import {Router} from 'express';import bcrypt from 'bcryptjs';import jwt from 'jsonwebtoken';import Admin from '../models/Admin.js';
+const r=Router();r.post('/login',async(req,res,next)=>{try{const email=String(req.body.email||'').trim().toLowerCase(),password=String(req.body.password||''),a=await Admin.findOne({email});if(!a||!await bcrypt.compare(password,a.passwordHash))return res.status(401).json({message:'Invalid email or password'});res.json({token:jwt.sign({sub:a.id},process.env.JWT_SECRET,{expiresIn:'8h'})});}catch(e){next(e)}});export default r;
